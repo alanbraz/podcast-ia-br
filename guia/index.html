@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA do Jeito Certo · guia de bolso gratuito do PullreCast</title>
+<meta name="description" content="Doze aprendizados de quatro anos de conversas sobre inteligência artificial, carreira e tecnologia. Guia gratuito de Alan Braz e Matheus Bitencourt, do podcast PullreCast.">
+<link rel="canonical" href="https://podcast.ia.br/guia">
+<meta property="og:type" content="book">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="IA do Jeito Certo · guia de bolso gratuito">
+<meta property="og:description" content="Doze aprendizados de quatro anos de conversas sobre IA, carreira e tecnologia. Baixe grátis.">
+<meta property="og:url" content="https://podcast.ia.br/guia">
+<meta property="og:image" content="https://podcast.ia.br/guia/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://podcast.ia.br/guia/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&family=Saira+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bp:#0f3f96; --bp-deep:#082a6b; --line:#eaf3ff; --cyan:#9fd4ff;
+  --ink:#14233f; --muted:#4a5a78; --rule:#c9d7ee; --amber:#f2a93b;
+  --display:'Saira Condensed','Arial Narrow',sans-serif;
+  --mono:'IBM Plex Mono',Menlo,monospace;
+  --serif:'IBM Plex Serif',Georgia,serif;
+}
+*{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{ margin:0; font-family:var(--serif); color:var(--ink); background:#fff; font-size:17px; line-height:1.6; }
+a{ color:inherit; }
+.wrap{ max-width:1080px; margin:0 auto; padding:0 24px; }
+.mono{ font-family:var(--mono); font-size:12px; letter-spacing:.12em; text-transform:uppercase; }
+h1,h2,h3{ font-family:var(--display); line-height:1; margin:0; }
+
+/* blueprint */
+.bp{ background-color:var(--bp-deep); color:var(--line);
+  background-image:
+    linear-gradient(rgba(159,212,255,.10) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(159,212,255,.10) 1px, transparent 1px),
+    linear-gradient(rgba(159,212,255,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(159,212,255,.05) 1px, transparent 1px),
+    linear-gradient(135deg, #1450b0, #0a2f73);
+  background-size:96px 96px, 96px 96px, 24px 24px, 24px 24px, 100% 100%; }
+
+/* topo */
+header.top{ padding:18px 0; }
+header.top .wrap{ display:flex; justify-content:space-between; align-items:center; gap:16px; }
+header.top a{ text-decoration:none; color:var(--cyan); }
+
+/* hero */
+.hero{ padding:40px 0 72px; }
+.hero .wrap{ display:grid; grid-template-columns:1.1fr .9fr; gap:56px; align-items:center; }
+.hero .kick{ color:var(--cyan); }
+.hero h1{ font-size:clamp(56px,9vw,104px); font-weight:800; text-transform:uppercase; color:#fff; margin:14px 0 18px; letter-spacing:.01em; }
+.hero p.sub{ font-family:var(--display); font-weight:600; font-size:clamp(22px,2.6vw,28px); line-height:1.3; color:var(--line); margin:0 0 28px; max-width:30ch; }
+.btns{ display:flex; flex-wrap:wrap; gap:12px; }
+.btn{ display:inline-flex; align-items:center; gap:10px; padding:15px 22px; border-radius:6px; font-family:var(--display); font-weight:700; font-size:20px; text-decoration:none; letter-spacing:.02em; transition:transform .15s ease, background .15s ease; }
+.btn:hover{ transform:translateY(-2px); }
+.btn.pri{ background:#fff; color:var(--bp-deep); }
+.btn.sec{ border:1.5px solid rgba(234,243,255,.7); color:#fff; }
+.btn.sec:hover{ background:rgba(255,255,255,.08); }
+.btn small{ font-family:var(--mono); font-size:11px; font-weight:400; letter-spacing:.06em; opacity:.75; }
+.hero .meta{ margin-top:18px; color:var(--cyan); }
+.cover{ position:relative; }
+.cover img{ width:100%; height:auto; display:block; border-radius:4px; box-shadow:0 24px 48px rgba(0,0,0,.4); outline:1px solid rgba(234,243,255,.25); transform:rotate(1.5deg); }
+
+/* seções claras */
+section.pad{ padding:80px 0; }
+.label{ color:var(--bp); margin-bottom:10px; }
+h2.t{ font-size:clamp(34px,4.4vw,48px); font-weight:800; color:var(--bp-deep); margin-bottom:18px; }
+.lead{ font-size:19px; color:var(--muted); max-width:62ch; margin:0 0 36px; }
+
+/* 12 aprendizados */
+.chaps{ display:grid; grid-template-columns:repeat(2,1fr); gap:28px 40px; }
+.chap h3{ font-size:24px; font-weight:700; color:var(--bp-deep); border-bottom:1px solid var(--rule); padding-bottom:8px; margin-bottom:12px; }
+.chap h3 span{ font-family:var(--mono); font-size:12px; font-weight:400; letter-spacing:.12em; color:var(--bp); display:block; margin-bottom:4px; text-transform:uppercase; }
+.chap ol{ list-style:none; margin:0; padding:0; }
+.chap li{ display:grid; grid-template-columns:44px 1fr; gap:6px; margin:0 0 12px; font-size:16px; line-height:1.45; }
+.chap li b{ font-family:var(--display); font-weight:800; font-size:24px; color:var(--bp); line-height:1; }
+
+/* também no guia */
+.extras{ display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; margin-top:72px; }
+.extras img{ width:100%; height:auto; border:1px solid var(--rule); border-radius:4px; box-shadow:0 18px 40px rgba(20,35,63,.14); }
+.extras ul{ margin:0; padding:0; list-style:none; }
+.extras li{ padding:14px 0; border-bottom:1px solid var(--rule); }
+.extras li strong{ font-family:var(--display); font-size:22px; color:var(--bp-deep); display:block; line-height:1.1; margin-bottom:4px; }
+.extras li span{ color:var(--muted); font-size:16px; }
+
+/* autores */
+.authors{ background:#f3f7fd; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); }
+.authors .grid{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:36px; }
+.authors h3{ font-size:26px; color:var(--bp-deep); margin-bottom:8px; }
+.authors p{ margin:0; color:var(--muted); font-size:16px; }
+.stat{ font-family:var(--display); font-weight:800; font-size:56px; color:var(--bp); line-height:1; }
+
+/* próximos passos */
+.next h2.t{ color:#fff; }
+.next .lead{ color:var(--line); }
+.cards{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.card{ border:1px solid rgba(234,243,255,.55); background:rgba(4,22,64,.45); padding:26px 24px; border-radius:4px; display:flex; flex-direction:column; text-decoration:none; transition:background .15s ease, transform .15s ease; }
+.card:hover{ background:rgba(4,22,64,.7); transform:translateY(-3px); }
+.card .mono{ color:var(--cyan); font-size:11px; }
+.card h3{ font-size:30px; color:#fff; margin:10px 0 10px; font-weight:700; }
+.card p{ margin:0 0 18px; font-size:16px; color:var(--line); flex:1; }
+.card .url{ font-family:var(--display); font-weight:800; font-size:22px; color:#fff; }
+
+footer{ padding:40px 0 48px; font-size:15px; color:var(--muted); }
+footer .wrap{ display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; }
+footer a{ color:var(--bp); }
+
+@media (max-width:860px){
+  .hero .wrap, .extras{ grid-template-columns:1fr; gap:36px; }
+  .cover{ max-width:260px; margin:0 auto; }
+  .hero{ padding:16px 0 56px; }
+  header.top .mono{ font-size:11px; }
+  .chaps, .authors .grid, .cards{ grid-template-columns:1fr; }
+  section.pad{ padding:60px 0; }
+}
+@media (prefers-reduced-motion:reduce){ .btn, .card{ transition:none; } .btn:hover, .card:hover{ transform:none; } }
+</style>
+</head>
+<body>
+
+<div class="bp">
+  <header class="top">
+    <div class="wrap">
+      <a class="mono" href="https://pullrecast.dev">PullreCast · podcast.ia.br</a>
+      <a class="mono" href="#baixar">Baixar grátis ↓</a>
+    </div>
+  </header>
+
+  <section class="hero" id="baixar">
+    <div class="wrap">
+      <div>
+        <div class="mono kick">Guia de bolso gratuito · 2022–2026</div>
+        <h1>IA do<br>Jeito Certo</h1>
+        <p class="sub">Doze aprendizados de quatro anos de conversas sobre inteligência artificial, carreira e tecnologia.</p>
+        <div class="btns">
+          <a class="btn pri" href="/guia/ia-do-jeito-certo-guia-de-bolso.pdf" download>Baixar o guia <small>PDF · 18 págs</small></a>
+          <a class="btn sec" href="/guia/ia-do-jeito-certo-a4.pdf" download>Versão A4 para imprimir</a>
+        </div>
+        <div class="mono meta">Alan Braz &amp; Matheus Bitencourt · sem cadastro</div>
+      </div>
+      <div class="cover"><img src="/guia/capa.png" alt="Capa do guia IA do Jeito Certo, em estilo de planta técnica azul" width="1106" height="1388"></div>
+    </div>
+  </section>
+</div>
+
+<section class="pad">
+  <div class="wrap">
+    <h2 class="t">Doze aprendizados, quatro capítulos</h2>
+    <p class="lead">De 2022 a 2026, o PullreCast conversou com gente de tecnologia, saúde, direito, comunicação, educação e terceiro setor. O guia reúne o que essas conversas ensinam numa frase: a IA amplifica quem sabe estruturar o problema e pune quem terceiriza o pensamento.</p>
+
+    <div class="chaps">
+      <div class="chap">
+        <h3><span>Capítulo 1</span>O que a IA é (e o que ela não é)</h3>
+        <ol>
+          <li><b>01</b>Modelos de linguagem reproduzem padrões. Não têm objetivo, critério nem responsabilidade.</li>
+          <li><b>02</b>A qualidade do resultado depende da clareza do problema, não da sofisticação do prompt.</li>
+        </ol>
+      </div>
+      <div class="chap">
+        <h3><span>Capítulo 2</span>Todo resultado é um rascunho</h3>
+        <ol>
+          <li><b>03</b>Todo resultado de IA é um rascunho que precisa de revisão antes de seguir adiante.</li>
+          <li><b>04</b>Fundamentos duram décadas. Ferramentas mudam a cada trimestre.</li>
+          <li><b>05</b>Delegar o raciocínio tem custo: quem não pratica, desaprende.</li>
+        </ol>
+      </div>
+      <div class="chap">
+        <h3><span>Capítulo 3</span>Agentes, protótipos e golpes</h3>
+        <ol>
+          <li><b>06</b>Autonomia é uma escala, e cada grau a mais exige mais domínio de quem delega.</li>
+          <li><b>07</b>O que funciona para uma pessoa não está pronto para mil.</li>
+          <li><b>08</b>Em um mundo de conteúdo sintético, verificar virou competência básica.</li>
+        </ol>
+      </div>
+      <div class="chap">
+        <h3><span>Capítulo 4</span>Euforia, gente e empresa</h3>
+        <ol>
+          <li><b>09</b>A melhor defesa contra a euforia é um problema bem definido.</li>
+          <li><b>10</b>A IA amplia a autonomia de quem não é de tecnologia, desde que se preserve o humano onde ele é o valor.</li>
+          <li><b>11</b>Na empresa, IA só sai do piloto com métrica, dados reais, governança e dono.</li>
+          <li><b>12</b>Tarefas se automatizam, o trabalho se transforma, e a comunidade é a vantagem que nenhum modelo copia.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="extras">
+      <img src="/guia/folha-de-cola.png" alt="Folha de cola do guia, com os doze aprendizados, a evolução da visão de 2023 a 2026 e os quatro pilares do piloto à produção" loading="lazy" width="909" height="1286">
+      <div>
+        <div class="mono label">E mais</div>
+        <ul>
+          <li><strong>Dez perguntas antes de usar a IA</strong><span>O checklist do guia inteiro, para voltar sempre que for usar IA em algo que importa.</span></li>
+          <li><strong>Dez episódios para começar a ouvir</strong><span>Por onde entrar em mais de oitenta conversas do podcast.</span></li>
+          <li><strong>Folha de cola</strong><span>Uma página para imprimir, recortar e colar perto do monitor.</span></li>
+          <li><strong>Episódios em cada seção</strong><span>Cada aprendizado indica os episódios de onde ele veio.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pad authors">
+  <div class="wrap">
+    <h2 class="t">Feito a partir de conversas reais</h2>
+    <div class="grid">
+      <div><div class="stat">80+</div><p>episódios em quatro temporadas, transcritos e relidos para chegar aos doze aprendizados.</p></div>
+      <div><h3>Alan Braz</h3><p>Apresentador do PullreCast e um dos autores das Maratonas de IA.</p></div>
+      <div><h3>Matheus Bitencourt</h3><p>Apresentador do PullreCast e um dos autores das Maratonas de IA.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad next bp">
+  <div class="wrap">
+    <h2 class="t">Leu o guia? Ninguém aprende IA do jeito certo sozinho.</h2>
+    <p class="lead">Entre na comunidade e escolha a maratona certa para o seu momento.</p>
+    <div class="cards">
+      <a class="card" href="https://comece.ia.br">
+        <div class="mono">Comunidade no WhatsApp · gratuita</div>
+        <h3>Comunidade PullreCast</h3>
+        <p>Casos reais, dúvidas, novidades das maratonas e o cupom de desconto para quem participa.</p>
+        <div class="url">comece.ia.br →</div>
+      </a>
+      <a class="card" href="https://maratona.ia.br">
+        <div class="mono">Para quem está começando</div>
+        <h3>Maratona IA do jeito certo</h3>
+        <p>Do zero à aplicação, sem precisar saber programar, no seu ritmo e 100% online.</p>
+        <div class="url">maratona.ia.br →</div>
+      </a>
+      <a class="card" href="https://agentes.maratona.ia.br">
+        <div class="mono">Para quem quer aprofundar os conceitos</div>
+        <h3>Maratona de Agentes</h3>
+        <p>Skills, MCPs, plugins, agentes que trabalham em ciclo e governança de tokens.</p>
+        <div class="url">agentes.maratona.ia.br →</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>PullreCast · IA da vida real, sem oba-oba · <a href="https://pullrecast.dev">ouça o podcast</a></div>
+    <div>Fale com a gente: <a href="mailto:contato@podcast.ia.br">contato@podcast.ia.br</a></div>
+  </div>
+</footer>
+
+</body>
+</html>

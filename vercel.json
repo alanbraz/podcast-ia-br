@@ -1,7 +1,9 @@
 {
   "redirects": [
+    { "source": "/ebook", "destination": "/guia", "permanent": false },
+    { "source": "/livro", "destination": "/guia", "permanent": false },
     {
-      "source": "/(.*)",
+      "source": "/((?!guia$|guia/).*)",
       "destination": "https://pullrecast.dev",
       "permanent": true
     }
